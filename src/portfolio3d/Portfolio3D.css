@@ -1,0 +1,408 @@
+/* ══════════════════════════════════════════════════════════
+   TYPE: Sofia Sans, a typeface made for a city. Bundled with the
+   site (open licence, see fonts/OFL-LICENSE.txt).
+   ══════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("./fonts/sofia-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sofia Sans Extra Condensed";
+  src: url("./fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+/* ══════════════════════════════════════════════════════════
+   COLOURS: light = day, dark = night. The page colour is also the
+   sky of the 3D scene, so both blend into each other.
+   ══════════════════════════════════════════════════════════ */
+:root {
+  --page: #c9d8e0;
+  --page-0: rgba(201, 216, 224, 0);
+  --ink: #14304a;
+  --soft: #38526a;
+  --rule: rgba(20, 48, 74, 0.24);
+  --sheet: #e9f0f3;
+  --solid: #14304a;
+  --on-solid: #ffffff;
+  --map: #e2eaee;
+  --map-road: #b3c3cc;
+
+  --c-blue: #2375e1;
+  --c-red: #d93d26;
+  --c-green: #1d8a51;
+  --c-purple: #7a50dc;
+  --c-orange: #f1861a;
+  --c-yellow: #f7bd17;
+  --c-pink: #d43d7c;
+  --c-teal: #08808a;
+  --on-blue: #ffffff;
+  --on-red: #ffffff;
+  --on-green: #ffffff;
+  --on-purple: #ffffff;
+  --on-orange: #14304a;
+  --on-yellow: #14304a;
+  --on-pink: #ffffff;
+  --on-teal: #ffffff;
+  --water: #3d8ee6;
+
+  --head: 64px;
+  --edge: clamp(20px, 5vw, 88px);
+  --col: clamp(320px, 31vw, 470px);
+}
+html[data-theme="dark"] {
+  color-scheme: dark; /* dark scrollbar */
+  --page: #1b2350;
+  --page-0: rgba(27, 35, 80, 0);
+  --ink: #f2f0ff;
+  --soft: #bcc3ee;
+  --rule: rgba(242, 240, 255, 0.26);
+  --sheet: #2b356f;
+  --solid: #f2f0ff;
+  --on-solid: #1b2350;
+  --map: #39447f;
+  --map-road: #222b5e;
+  --water: #3f66d8;
+}
+
+html { background: var(--page); }
+body { background: var(--page); color: var(--ink); margin: 0; transition: background-color 0.9s, color 0.5s; }
+html.p3d-lock, html.p3d-lock body { overflow: hidden; }
+
+.p3d {
+  font-family: "Sofia Sans", "Segoe UI", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink);
+  outline: none;
+}
+.p3d :focus-visible { outline: 3px solid var(--c-orange); outline-offset: 3px; border-radius: 2px; }
+.p3d section:focus, .p3d article:focus { outline: none; }
+.p3d-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.p3d-icon { width: 20px; height: 20px; flex: none; }
+
+.p3d-skip { position: fixed; top: 10px; left: 10px; z-index: 50; padding: 10px 14px; background: var(--solid); color: var(--on-solid); transform: translateY(-80px); }
+.p3d-skip:focus { transform: none; }
+
+/* ── header ── */
+.p3d-head {
+  position: fixed; inset: 0 0 auto; z-index: 30; height: var(--head);
+  display: flex; align-items: center; gap: 28px;
+  padding: 0 var(--edge);
+}
+/* text and scene fade out under the header */
+.p3d-head::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -34px; pointer-events: none; background: linear-gradient(var(--page) 62%, var(--page-0)); }
+.p3d-brand { font: 800 1.75rem/1 "Sofia Sans Extra Condensed", sans-serif; margin-right: auto; white-space: nowrap; }
+.p3d-nav { display: flex; gap: 26px; }
+.p3d-nav a { position: relative; display: flex; align-items: center; padding: 8px 0; font-weight: 600; font-size: 1rem; white-space: nowrap; }
+.p3d-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 3px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.25s; }
+.p3d-nav a:hover::after, .p3d-nav a[aria-current]::after { transform: none; }
+.p3d-nav .p3d-icon { width: 13px; height: 13px; margin-left: 5px; }
+.p3d-tools { display: flex; gap: 8px; }
+.p3d-tool {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+  border: 1.5px solid var(--rule); border-radius: 3px;
+  background: var(--sheet); color: var(--ink); font: 600 1rem/1 "Sofia Sans", sans-serif; white-space: nowrap; cursor: pointer;
+}
+.p3d-tool:hover { border-color: var(--ink); }
+.p3d-tool.is-solid { background: var(--solid); border-color: var(--solid); color: var(--on-solid); }
+.p3d-tool.is-solid:hover { opacity: 0.88; }
+.p3d-tool:disabled { opacity: 0.45; cursor: default; }
+.p3d-menu { display: none; }
+
+/* ── stage: the 3D canvas and what is drawn on it ── */
+.p3d-stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+.p3d-canvas, .p3d-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.p3d-canvas { opacity: 0; transition: opacity 0.45s; }
+.p3d[data-status="ready"] .p3d-canvas { opacity: 1; }
+.p3d-canvas canvas { cursor: grab; touch-action: pan-y; }
+
+/* The printed name. It stands exactly where the 3D letters will be, so the first
+   thing on screen is the name and the city then grows behind it. */
+.p3d-name {
+  position: absolute; inset: 0; margin: 0; pointer-events: none;
+  font-family: "Sofia Sans", sans-serif; font-weight: 800; font-kerning: none; line-height: 1.2;
+  z-index: 1; color: var(--ink); transition: opacity 0.25s 0.4s;
+}
+.p3d-name span { position: absolute; white-space: nowrap; }
+.p3d[data-status="ready"] .p3d-name { opacity: 0; }
+
+.p3d-veil { position: absolute; pointer-events: none; opacity: 0; transition: opacity 0.6s; }
+/* Two layers: a short fade that is always there, and a longer one for scenes that reach behind the text. */
+.p3d-veil.is-left {
+  inset: 0 auto 0 0; width: calc(var(--edge) + var(--col) + 80px); opacity: 1;
+  background: linear-gradient(90deg, var(--page) calc(100% - 80px), var(--page-0));
+}
+.p3d-veil.is-left::after {
+  content: ""; position: absolute; inset: 0 -180px 0 0; transition: opacity 0.6s;
+  background: linear-gradient(90deg, var(--page) calc(100% - 270px), var(--page-0));
+}
+.p3d[data-stop-now="education"] .p3d-veil.is-left::after { opacity: 0; }
+.p3d-veil.is-bottom { inset: auto 0 0; height: calc(var(--intro, 170px) + 58px); background: linear-gradient(var(--page-0), var(--page) 62px); }
+.p3d[data-stop-now="intro"] .p3d-veil.is-left { opacity: 0; }
+.p3d[data-stop-now="intro"] .p3d-veil.is-bottom { opacity: 1; }
+.p3d[data-exploring] .p3d-veil { visibility: hidden; }
+
+/* ── text ── */
+.p3d-main { position: relative; z-index: 1; pointer-events: none; transition: opacity 0.35s; }
+.p3d-text, .p3d-intro > * { pointer-events: auto; }
+.is-jumping .p3d-main, .p3d[data-exploring] .p3d-main { opacity: 0; transition-duration: 0.15s; }
+.p3d[data-exploring] .p3d-main { visibility: hidden; }
+
+.p3d-part { min-height: 108vh; display: flex; align-items: center; padding: calc(var(--head) + 24px) var(--edge) 56px; }
+.p3d-part.is-short { min-height: 84vh; }
+.p3d-part.is-row { min-height: 40vh; padding-block: 24px; }
+.p3d-part.is-row:first-of-type { min-height: 70vh; align-items: flex-end; padding-top: var(--head); }
+.p3d-part.is-row:last-of-type { padding-bottom: 14vh; }
+.p3d-part.is-top { align-items: flex-start; padding-top: 24vh; padding-bottom: 24vh; }
+.p3d-text { width: var(--col); }
+.p3d-text > * + * { margin-top: 16px; }
+
+.p3d h2 { font: 800 clamp(3rem, 5vw, 4.5rem)/0.95 "Sofia Sans Extra Condensed", sans-serif; letter-spacing: -0.005em; }
+.p3d h3 { font: 800 clamp(2.25rem, 3.5vw, 3.25rem)/0.98 "Sofia Sans Extra Condensed", sans-serif; text-wrap: balance; }
+.p3d h3.is-small { font-size: 1.875rem; line-height: 1.05; }
+.p3d h3.has-sign { display: flex; align-items: center; gap: 12px; }
+.p3d h3.has-sign::before { content: ""; width: 30px; height: 14px; background: var(--sign); }
+.p3d-text h2 + h3, .p3d-text .is-plain + h3 { margin-top: 36px; }
+.p3d-text h3.is-small + p { margin-top: 6px; }
+.p3d-where + .p3d-when { margin-top: 0; }
+.p3d-when, .p3d-stack { color: var(--soft); }
+.p3d-stack { font-weight: 600; }
+.p3d-text p { text-wrap: pretty; }
+
+/* Legend: the sign has the colour and lettering that is painted on the ground. */
+.p3d-model { padding-top: 14px; border-top: 1.5px solid var(--rule); font-size: 1rem; line-height: 1.5; color: var(--soft); }
+.p3d-model b {
+  display: inline-block; margin-right: 9px; padding: 3px 8px 2px; background: var(--sign); color: var(--on-sign);
+  font: 800 1.1875rem/1 "Sofia Sans Extra Condensed", sans-serif; text-transform: uppercase; border-radius: 2px;
+}
+.p3d-model.is-plain { border: 0; padding: 0; font-size: 1.0625rem; }
+
+.p3d-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.p3d-button {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 3px;
+  border: 1.5px solid var(--solid); background: var(--solid); color: var(--on-solid);
+  font: 700 1.0625rem/1 "Sofia Sans", sans-serif; cursor: pointer;
+}
+.p3d-button:hover { opacity: 0.88; }
+.p3d-button:disabled { opacity: 0.45; cursor: default; }
+.p3d-button.is-quiet { background: var(--sheet); border-color: var(--rule); color: var(--ink); }
+.p3d-button.is-quiet:hover { border-color: var(--ink); opacity: 1; }
+.p3d-link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.p3d-list { list-style: none; padding: 0; }
+.p3d-list li { position: relative; padding-left: 20px; }
+.p3d-list li + li { margin-top: 10px; }
+.p3d-list li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 9px; height: 5px; background: var(--c-yellow); }
+.p3d b { font-weight: 700; }
+
+.p3d-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; padding-top: 18px; border-top: 1.5px solid var(--rule); }
+.p3d-facts div { display: flex; flex-direction: column-reverse; }
+.p3d-facts dd { margin: 0; font: 800 2.25rem/1 "Sofia Sans Extra Condensed", sans-serif; }
+.p3d-facts dt { color: var(--soft); line-height: 1.3; }
+
+.p3d-certs { list-style: none; padding: 0; }
+.p3d-certs li { padding-block: 20px; border-top: 1.5px solid var(--rule); }
+.p3d-certs li > * + * { margin-top: 8px; }
+.p3d-certs li > .p3d-when { margin-top: 2px; }
+
+.p3d-contact { border-top: 1.5px solid var(--rule); }
+.p3d-contact div { display: grid; grid-template-columns: 116px 1fr; align-items: baseline; padding-block: 11px; border-bottom: 1.5px solid var(--rule); }
+.p3d-contact dt { color: var(--soft); }
+.p3d-contact dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.p3d-contact a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.p3d-foot { padding-top: 8px; color: var(--soft); font-size: 0.9375rem; }
+
+/* ── first screen ── */
+.p3d-first { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; }
+.p3d-intro { width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding: 0 var(--edge) 30px; }
+.p3d-role { font: 800 clamp(2.5rem, 5vw, 4.25rem)/0.95 "Sofia Sans Extra Condensed", sans-serif; }
+.p3d-tagline { margin-top: 8px; font-size: 1.1875rem; font-weight: 600; }
+.p3d-place { margin-top: 2px; color: var(--soft); }
+.p3d-free { margin-right: 14px; color: var(--ink); font-weight: 600; white-space: nowrap; }
+.p3d-free::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: #1f9d5a; }
+.p3d-intro .p3d-actions { justify-content: flex-end; max-width: 470px; }
+.p3d-cue { flex-basis: 100%; text-align: right; color: var(--soft); }
+
+/* ── site map ── */
+.p3d-map { position: fixed; right: 24px; bottom: 20px; z-index: 5; width: 152px; padding: 8px 8px 7px; background: var(--sheet); border-radius: 3px; transition: opacity 0.4s, visibility 0.4s; }
+.p3d-map svg { display: block; width: 100%; height: auto; }
+.p3d-map-base { fill: var(--map); }
+.p3d-map-road path { stroke: var(--map-road); stroke-width: 5.4; }
+.p3d-map-river { fill: none; stroke: var(--water); stroke-width: 7.4; }
+.p3d-map-name { fill: var(--ink); }
+.p3d-map-place rect { fill: var(--sheet); stroke: var(--rule); stroke-width: 1.4; transition: fill 0.25s; }
+.p3d-map-place:hover rect, .p3d-map-place[aria-current] rect { fill: var(--sign); stroke: var(--sign); }
+.p3d-map-label { margin-top: 5px; font: 800 1.125rem/1.1 "Sofia Sans Extra Condensed", sans-serif; }
+.p3d[data-stop-now="intro"] .p3d-map { opacity: 0; visibility: hidden; }
+
+/* ── 3D View ── */
+.p3d-explore { position: absolute; inset: 0; pointer-events: none; }
+.p3d-explore[hidden] { display: none; }
+.p3d-explore button { pointer-events: auto; }
+.p3d[data-exploring] .p3d-head { opacity: 0; visibility: hidden; }
+.p3d[data-exploring] .p3d-canvas canvas { touch-action: none; }
+.p3d[data-exploring] .p3d-stage { z-index: 20; }
+.p3d-leave { position: absolute; top: 12px; right: var(--edge); }
+
+/* Signs on a pole: the tip of the pole stands on the place. */
+.p3d-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; background: none; border: 0; cursor: pointer; visibility: hidden; }
+.p3d-pin::before { content: ""; position: absolute; left: -1px; bottom: 0; width: 2px; height: 26px; background: var(--ink); }
+.p3d-pin span {
+  position: absolute; bottom: 26px; left: 0; transform: translateX(-50%); padding: 7px 11px 6px;
+  background: var(--sheet); color: var(--ink); border-bottom: 5px solid var(--sign); border-radius: 2px;
+  font: 800 1.1875rem/1 "Sofia Sans Extra Condensed", sans-serif; white-space: nowrap;
+}
+.p3d-pin:hover span, .p3d-pin[aria-pressed="true"] span { background: var(--solid); color: var(--on-solid); }
+
+.p3d-dock { position: absolute; left: var(--edge); right: var(--edge); bottom: 22px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.p3d-hint, .p3d-card { pointer-events: auto; background: var(--sheet); border-radius: 3px; padding: 14px 18px; }
+.p3d-hint { max-width: 46ch; }
+.p3d-card { width: min(430px, 100%); border-top: 6px solid var(--sign); }
+.p3d-card h2 { font-size: 1.875rem; line-height: 1.02; }
+.p3d-card p { margin-block: 6px 14px; }
+.p3d-controls { display: flex; background: var(--sheet); border-radius: 3px; flex: none; }
+.p3d-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 46px; height: 46px; border: 0; border-radius: 3px; background: none; color: var(--ink); font: 600 1rem/1 "Sofia Sans", sans-serif; cursor: pointer; }
+.p3d-controls button.is-wide { width: auto; padding: 0 16px 0 12px; white-space: nowrap; }
+.p3d-controls button:hover { background: var(--solid); color: var(--on-solid); }
+
+/* ══════════════════════════════════════════════════════════
+   LARGER AND SMALLER WINDOWS
+   ══════════════════════════════════════════════════════════ */
+@media (min-width: 1700px) and (min-height: 860px) {
+  :root { --col: 540px; }
+  .p3d { font-size: 1.1875rem; }
+  .p3d h3.is-small { font-size: 2.125rem; }
+}
+@media (max-width: 1180px) {
+  .p3d-contact div { grid-template-columns: 1fr; }
+}
+@media (max-width: 1180px) {
+  .p3d-head { gap: 20px; }
+  .p3d-nav { gap: 19px; }
+  .p3d-tool-text { display: none; }
+}
+@media (max-height: 720px) {
+  .p3d-map { width: 124px; }
+}
+
+/* ── menu button instead of the row of links ── */
+@media (max-aspect-ratio: 1/1), (max-width: 900px) {
+  .p3d-menu { display: inline-flex; }
+  .p3d-tool { padding: 0 11px; }
+  .p3d-nav {
+    position: absolute; inset: calc(100% - 2px) 14px auto; flex-direction: column; gap: 0;
+    padding: 6px 18px; background: var(--sheet); border-radius: 3px; display: none;
+  }
+  .p3d-nav[data-open] { display: flex; }
+  .p3d-nav a { padding: 13px 0; font-size: 1.125rem; border-bottom: 1.5px solid var(--rule); }
+  .p3d-nav a:last-child { border: 0; }
+  .p3d-nav a::after { display: none; }
+}
+
+/* ── phones and portrait tablets: 3D on top, text scrolls underneath ── */
+@media (max-aspect-ratio: 1/1), (max-width: 640px) and (min-height: 521px) {
+  .p3d { --stage: 46vh; --head: 58px; }
+  @supports (height: 1svh) { .p3d { --stage: 46svh; } }
+  .p3d-head { padding: 0 14px 0 18px; }
+  .p3d-stage { inset: 0 0 auto; height: var(--stage); z-index: 10; background: var(--page); transition: background-color 0.9s; }
+  .p3d[data-exploring] .p3d-stage { height: 100vh; height: 100dvh; z-index: 40; }
+  .p3d-veil.is-left { display: none; }
+  .p3d-veil.is-bottom, .p3d[data-stop-now="intro"] .p3d-veil.is-bottom { height: 34px; opacity: 1; background: linear-gradient(var(--page-0), var(--page)); }
+
+  .p3d-main { padding-top: var(--stage); }
+  .p3d-main section, .p3d-main article { scroll-margin-top: var(--stage); }
+  .p3d-first { min-height: calc(100vh - var(--stage)); min-height: calc(100svh - var(--stage)); align-items: flex-start; }
+  .p3d-intro { flex-direction: column; align-items: flex-start; padding: 10px 20px 24px; max-width: 640px; margin-inline: auto; }
+  .p3d-intro .p3d-actions { justify-content: flex-start; }
+  .p3d-cue { text-align: left; }
+  .p3d-part, .p3d-part.is-short, .p3d-part.is-top { min-height: 0; padding: 34px 20px 64px; justify-content: center; }
+  .p3d-part.is-row, .p3d-part.is-row:first-of-type { min-height: 24svh; padding: 22px 20px; align-items: flex-start; }
+  .p3d-part.is-row:first-of-type { padding-top: 34px; }
+  .p3d-part:last-child { min-height: calc(100svh - var(--stage)); align-items: flex-start; }
+  .p3d-text { width: 100%; max-width: 600px; }
+  .p3d-contact div { grid-template-columns: 116px 1fr; }
+  .p3d-map { display: none; }
+
+  .p3d-leave { right: 14px; }
+  .p3d-dock { left: 14px; right: 14px; bottom: 16px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .p3d-card { width: auto; }
+  .p3d-controls { justify-content: space-between; }
+  .p3d-pin span { font-size: 1.0625rem; padding: 6px 8px 5px; }
+}
+
+/* ── phones held sideways: text on the left and 3D on the right, first screen too ── */
+@media (max-height: 520px) and (min-aspect-ratio: 101/100) {
+  :root { --head: 50px; --edge: 22px; --col: clamp(250px, 40vw, 360px); }
+  .p3d { font-size: 1rem; line-height: 1.5; }
+  .p3d-head::before { bottom: -14px; }
+  .p3d-tool { min-height: 38px; }
+  .p3d h2 { font-size: 2.375rem; }
+  .p3d h3 { font-size: 1.875rem; }
+  .p3d h3.is-small { font-size: 1.5rem; }
+  .p3d-text > * + * { margin-top: 12px; }
+  .p3d-part { padding: calc(var(--head) + 20px) var(--edge) 24px; }
+  .p3d-map { display: none; }
+  .p3d-nav[data-open] { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .p3d-nav a { padding: 10px 0; font-size: 1.0625rem; }
+  .p3d-nav a:nth-last-child(-n + 2) { border: 0; }
+
+  .p3d[data-stop-now="intro"] .p3d-veil.is-left { opacity: 1; }
+  .p3d[data-stop-now="intro"] .p3d-veil.is-bottom { opacity: 0; }
+  /* on the first screen the fade stops short of the name; later parts get a wider one behind their longer text */
+  .p3d-veil.is-left { width: calc(var(--edge) + var(--col) + 28px); background: linear-gradient(90deg, var(--page) calc(100% - 60px), var(--page-0)); }
+  .p3d-veil.is-left::after { inset: 0 -102px 0 0; background: linear-gradient(90deg, var(--page) calc(100% - 140px), var(--page-0)); }
+  .p3d[data-stop-now="intro"] .p3d-veil.is-left::after { opacity: 0; }
+  .p3d-first { align-items: center; }
+  .p3d-intro { width: calc(var(--edge) + var(--col)); flex-direction: column; align-items: flex-start; gap: 14px; padding: calc(var(--head) + 16px) 0 10px var(--edge); }
+  .p3d-intro .p3d-actions { justify-content: flex-start; }
+  .p3d-role { font-size: clamp(1.75rem, 4.3vw, 2.25rem); }
+  .p3d-tagline { max-width: 300px; margin-top: 6px; font-size: 1.0625rem; line-height: 1.35; text-wrap: balance; }
+  .p3d-free { display: block; }
+  .p3d-cue { display: none; }
+  .p3d-button { min-height: 42px; padding: 0 14px; font-size: 1rem; }
+
+  .p3d-leave { top: 8px; }
+  .p3d-dock { bottom: 10px; }
+  .p3d-hint { max-width: 300px; padding: 8px 12px; font-size: 0.9375rem; line-height: 1.35; }
+  .p3d-card { width: 296px; padding: 10px 14px; line-height: 1.35; }
+  .p3d-card h2 { font-size: 1.375rem; }
+  .p3d-card p { margin-block: 4px 10px; font-size: 0.9375rem; }
+  .p3d-controls button { height: 42px; }
+  .p3d-pin span { padding: 5px 7px 4px; font-size: 1rem; border-bottom-width: 4px; bottom: 14px; }
+  .p3d-pin::before { height: 14px; }
+}
+
+@media (max-width: 379px) {
+  .p3d-head { gap: 10px; }
+  .p3d-tools .is-solid .p3d-icon { display: none; }
+  .p3d-contact div { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 345px) {
+  .p3d-head { padding: 0 10px 0 14px; gap: 6px; }
+  .p3d-brand { font-size: 1.4375rem; }
+  .p3d-tools { gap: 5px; }
+  .p3d-tool { padding: 0 9px; }
+}
+
+/* ── no 3D available: a plain, readable page ── */
+.p3d[data-status="off"] .p3d-stage { position: static; height: auto; background: none; }
+.p3d[data-status="off"] .p3d-veil { display: none; }
+.p3d[data-status="off"] .p3d-canvas { display: none; }
+.p3d[data-status="off"] .p3d-name { position: static; padding: 130px var(--edge) 0; opacity: 1; font-size: clamp(3.2rem, 11vw, 9rem); line-height: 0.95; }
+.p3d[data-status="off"] .p3d-name span { position: static; display: block; white-space: normal; font-size: inherit !important; letter-spacing: normal !important; transform: none !important; }
+.p3d[data-status="off"] .p3d-main { padding-top: 0; }
+.p3d[data-status="off"] .p3d-first { min-height: 0; padding-block: 24px 60px; }
+.p3d[data-status="off"] .p3d-part { min-height: 0; padding-block: 44px; }
+.p3d[data-status="off"] .p3d-text { width: min(68ch, 100%); }
+.p3d[data-status="off"] .p3d-main section, .p3d[data-status="off"] .p3d-main article { scroll-margin-top: var(--head); }
+.p3d[data-status="off"] .p3d-head { background: var(--page); }
+.p3d[data-status="off"] .p3d-cue, .p3d[data-status="off"] .p3d-model { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .p3d *, body { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}

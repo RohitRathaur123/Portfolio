@@ -1,16 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/rr.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="A simple and E-Commerce website where you can litrelly purchase anything from our lists of products."
+      content="Rohit Rathaur, Senior Software Engineer and Full Stack Developer (.NET + MERN) building 3D digital twins, smart-city dashboards and AI-powered products with React, ASP.NET Core, Node.js and Three.js."
     />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-   <title>Rohit Rathaur | Frontend Developer | React.js Specialist</title>
+    <script>
+      // The site opens in night mode: data-theme="dark" on <html>. Write "light" there to open in day mode.
+      // A visitor who has pressed Day or Night before gets that choice, set here before the first paint.
+      (function () {
+        try {
+          var choice = localStorage.getItem("rr-theme-choice");
+          if (choice === "light" || choice === "dark") document.documentElement.setAttribute("data-theme", choice);
+        } catch (e) {}
+      })();
+    </script>
+   <title>Rohit Rathaur | Senior Software Engineer | Full Stack (.NET + MERN) | AI</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

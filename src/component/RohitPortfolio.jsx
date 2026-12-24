@@ -5,95 +5,104 @@ import { useEffect, useRef, useState } from "react";
 // ══════════════════════════════════════════════════════════
 const DATA = {
   name:         "Rohit Rathaur",
-  role:         "Frontend Developer",
-  tagline:      "React.js Specialist & Smart City Engineer",
+  role:         "Senior Software Engineer",
+  tagline:      "Full Stack Developer · .NET · React · Node.js · AI",
   location:     "Greater Noida, India",
   email:        "rohitrathaur72@gmail.com",
   phone:        "+91-9650528875",
-  linkedin:     "linkedin.com/in/rohit-r-844971235",
+  linkedin:     "linkedin.com/in/rohitrathaur",
   github:       "github.com/RohitRathaur123",
-  linkedinHref: "https://www.linkedin.com/in/rohit-r-844971235/",
+  workSamples:  "rohitwork.netlify.app",
+  linkedinHref: "https://www.linkedin.com/in/rohitrathaur/",
   githubHref:   "https://github.com/RohitRathaur123",
+  workSamplesHref: "https://rohitwork.netlify.app/",
   summary:
-    "Frontend Developer with 2+ years specialising in React.js and modern JavaScript frameworks. IBM Certified Full Stack Developer building high-performance Smart City platforms, real-time dashboards, and geospatial UIs serving 5,000+ daily users. Adept at performance optimisation and Agile delivery.",
+    "Senior Software Engineer at Ajeevi Technologies (Noida) with 3+ years of experience building production web platforms with the MERN stack and .NET. I build complete products: React/TypeScript front ends, Node.js/Express and ASP.NET Core APIs, and SQL Server, MySQL and MongoDB databases, shipped with Docker. My recent work includes real-time 3D digital twins built with Three.js, smart-city monitoring dashboards and a smart waste management platform, and I add AI to the products I build with LLM integration and RAG pipelines.",
 
   stats: [
-    { val:"2+",   label:"Years Experience" },
-    { val:"5K+",  label:"Daily Active Users" },
-    { val:"40%",  label:"API Speed Boost" },
-    { val:"100+", label:"Concurrent Streams" },
+    { val:"3+",   label:"Years Experience" },
+    { val:"5",    label:"Key Projects" },
+    { val:"2",    label:"Stacks · .NET + MERN" },
+    { val:"2",    label:"IBM Certifications" },
   ],
 
   skills: [
-    { cat:"Frontend & UI",  icon:"⚛", items:["React.js","JavaScript ES6","HTML5","CSS3","Tailwind CSS","Bootstrap","Material UI","D3.js"] },
-    { cat:"3D & Creative",  icon:"🎲", items:["Three.js","WebGL","3D Modelling","Wireframe Rendering","Particle Systems","GSAP Animations","Canvas API","Interactive Scenes"] },
-    { cat:"Backend & APIs", icon:"⚙", items:["Node.js","Express.js","REST APIs","Axios","Django","Python","Java"] },
-    { cat:"Cloud & DevOps", icon:"☁", items:["Docker","Kubernetes","OpenShift","CI/CD","Git","GitHub","Microservices","Serverless"] },
-    { cat:"Databases",      icon:"🗄", items:["MongoDB","SQL","NoSQL","Django ORM"] },
-    { cat:"Data Viz",       icon:"📊", items:["D3.js","Leaflet.js","Geospatial","Real-time Charts"] },
-    { cat:"Architecture",   icon:"🏗", items:["Context API","Lazy Loading","Code Splitting","SaaS","Agile"] },
+    { cat:"Frontend & UI",  icon:"⚛", items:["React.js","Next.js","TypeScript","JavaScript (ES6+)","HTML5","CSS3","Tailwind CSS","Material UI"] },
+    { cat:"3D & Creative",  icon:"🎲", items:["Three.js","WebGL","3D Digital Twins","Interactive 3D Scenes","GSAP Animations","Canvas API"] },
+    { cat:"Backend & APIs", icon:"⚙", items:["ASP.NET Core / Web API","C#","Node.js","Express.js","REST APIs","Python (FastAPI)"] },
+    { cat:"AI & LLMs",      icon:"🤖", items:["Large Language Models (LLM)","RAG","AI Agents","LangGraph","Ollama","Generative AI"] },
+    { cat:"Databases",      icon:"🗄", items:["SQL Server","MySQL","MongoDB","Stored Procedures"] },
+    { cat:"Cloud & DevOps", icon:"☁", items:["Docker","AWS","CI/CD","Git","GitHub"] },
+    { cat:"Data Viz & Maps",icon:"📊", items:["Real-time Dashboards","Leaflet.js","D3.js","Geospatial"] },
   ],
 
   experience: [
     {
-      period:"Jan 2025 — Present", company:"Ajeevi Technologies Pvt Ltd",
+      period:"Apr 2026 — Present", company:"Ajeevi Technologies Pvt Ltd",
       badge:"Full-Time", badgeColor:"#0ea5e9", location:"Noida, India",
-      role:"Junior Software Engineer",
+      role:"Senior Software Engineer",
       projects:[
-        { name:"SwachhAJV & ParkAJV — Smart City Platforms", bullets:[
-          "Engineered React.js Smart City platforms with REST APIs, Tailwind CSS & Context API serving <b>5,000+ daily users</b>",
-          "Redesigned <b>10+ interfaces</b> with UI/UX teams, boosting user satisfaction by <b>25%</b>",
-          "Enabled <b>10% revenue growth</b> via e-commerce features & cross-browser compatibility",
+        { name:"", bullets:[
+          "Lead development of <b>3D digital-twin platforms</b> (React + Three.js) for data-centre management (DCIM), power-transmission networks and bus depots",
+          "Built a suite of <b>smart-city monitoring dashboards</b> (flood, environment, PAS, ECB, smart pole, VMD and kiosk) with live sensor data and analytics",
+          "Designed <b>REST APIs and integrations for IoT sensor data</b>, including a parking-sensor data API delivered to a client",
+          "Containerised applications with <b>Docker</b> and integrated <b>LLM-based features</b> into products",
         ]},
-        { name:"Open Source VMS Dashboard", bullets:[
-          "Built live VMS with ANPR & alerts supporting <b>100+ concurrent streams</b> at &lt;2s latency",
-          "Decreased API response time by <b>40%</b> via debouncing, memoization & code reviews",
-          "Refactored architecture with lazy loading supporting <b>3× concurrent user growth</b>",
-          "Created <b>5+ D3.js dashboards</b> accelerating stakeholder decision-making",
+      ],
+    },
+    {
+      period:"Jan 2025 — Mar 2026", company:"Ajeevi Technologies Pvt Ltd",
+      badge:"Full-Time", badgeColor:"#0ea5e9", location:"Noida, India",
+      role:"Junior Software Developer",
+      projects:[
+        { name:"", bullets:[
+          "Developed full-stack modules with <b>React, Node.js and ASP.NET Web API</b>, backed by SQL Server stored procedures and MySQL",
+          "Built a <b>Smart Waste Management portal</b> with vehicle tracking (VTS) for city deployments",
+          "Optimised <b>MySQL queries</b> in production and built reusable dashboard components",
         ]},
       ],
     },
     {
       period:"Jul 2024 — Jan 2025", company:"Ajeevi Technologies Pvt Ltd",
       badge:"Internship", badgeColor:"#06b6d4", location:"Noida, India",
-      role:"Frontend Developer Intern",
+      role:"Software Developer Intern",
       projects:[
-        { name:"Smart Waste Management Portal — Government", bullets:[
-          "Deployed frontend for <b>Chennai, Karimnagar & Warangal</b> tracking <b>200+ vehicles</b> & <b>1,000+ smart bins</b>",
-          "Improved waste collection efficiency by <b>30%</b> through real-time geospatial tracking",
-          "Built reusable UI library reducing dev time by <b>20%</b> across <b>4 projects</b>",
-          "Empowered <b>30+ team members</b> with integrated real-time analytics dashboards",
+        { name:"", bullets:[
+          "Built and maintained web modules using <b>JavaScript, React and .NET Framework / ASP.NET Web API</b>",
+          "Worked on API integration, bug fixing and UI improvements for production dashboards",
         ]},
       ],
     },
     {
       period:"Jul 2023 — Jul 2024", company:"Aqua Mech",
-      badge:"Trainee", badgeColor:"#38bdf8", location:"India",
+      badge:"Trainee", badgeColor:"#38bdf8", location:"Greater Noida, India",
       role:"Software Developer Trainee",
       projects:[
         { name:"", bullets:[
-          "Accelerated page load times by <b>35%</b> via optimised client-side rendering in React.js",
-          "Integrated Leaflet.js for <b>real-time geospatial visualisation</b> across multiple projects",
-          "Eliminated integration bugs by <b>15%</b> collaborating with backend team on REST API integration",
+          "Trained on the <b>MERN stack</b> (MongoDB, Express, React, Node.js) and built responsive web pages with JavaScript and Bootstrap",
+          "Built full-stack <b>CRUD modules with REST APIs</b> as part of hands-on project work",
         ]},
       ],
     },
   ],
 
   projects:[
-    { num:"01", icon:"🖥", name:"DCIM — Data Center Infrastructure Management",
-      desc:"Enterprise-grade Data Center Infrastructure Management platform built with React.js and Three.js. Features live 3D rack visualisation, real-time power & cooling monitoring, asset tracking, and interactive floor-plan management for data center operations.",
-      tags:["React.js","Three.js","3D Visualisation","Real-time","REST APIs","Dashboard"],
+    { num:"01", icon:"🖥", name:"DCIM: 3D Data Centre Digital Twin",
+      desc:"A data-centre infrastructure management platform with an interactive real-time 3D digital twin of the facility: racks, servers and equipment as navigable 3D models, live power, cooling, environment and asset dashboards with alerts, and ASP.NET Core Web APIs with SQL Server for sensor, device and asset data.",
+      tags:["React","Three.js","ASP.NET Core Web API","C#","SQL Server","REST APIs"],
       live:"https://dcim-react-web.netlify.app", github:"https://github.com/RohitRathaur123", featured:true },
-    { num:"02", icon:"🏙", name:"SwachhAJV & ParkAJV",
-      desc:"Smart City waste management and parking platforms serving 5,000+ daily users with real-time tracking, e-commerce, and government compliance reporting.",
-      tags:["React.js","Tailwind CSS","Context API","REST APIs","D3.js"], live:"#", github:"#", featured:false },
-    { num:"03", icon:"📹", name:"VMS Dashboard",
-      desc:"Open-source Video Management System with live feed, ANPR, and real-time alerts supporting 100+ concurrent streams at under 2 seconds latency.",
-      tags:["React.js","WebSockets","D3.js","Lazy Loading"], live:"#", github:"#", featured:false },
-    { num:"04", icon:"🗺", name:"Smart Waste Portal",
-      desc:"Multi-city government portal tracking 200+ vehicles and 1,000+ smart bins across Chennai, Karimnagar & Warangal with real-time analytics.",
-      tags:["React.js","Leaflet.js","Geospatial","Analytics"], live:"#", github:"#", featured:false },
+    { num:"02", icon:"🏙", name:"Smart City Monitoring Suite",
+      desc:"Real-time monitoring dashboards for smart-city infrastructure: flood sensors, environment monitoring, public addressing (PAS), emergency call boxes (ECB), smart poles, variable message displays (VMD) and citizen kiosks, with live device status, alerts, trends and map views.",
+      tags:["React","ASP.NET Core Web API","C#","SQL Server","REST APIs"], live:"#", github:"#", featured:false },
+    { num:"03", icon:"🗺", name:"Smart Waste Management Platform",
+      desc:"A city-scale solid waste management platform with an integrated vehicle tracking system (VTS): collection dashboards, live vehicle tracking with map views and trip history, role-based access, and ASP.NET Core APIs with SQL Server stored procedures.",
+      tags:["React","ASP.NET Core Web API","C#","SQL Server","Stored Procedures"], live:"#", github:"#", featured:false },
+    { num:"04", icon:"🤖", name:"DevForge AI: Multi-Agent AI Software Engineering Platform",
+      desc:"8 AI agents (requirements to documentation) coordinated by a LangGraph orchestrator. Node.js + Express backend with a Python FastAPI AI service, React + Monaco diff review, RAG and project memory, pluggable LLM providers, Socket.IO real-time updates, JWT roles and a Docker sandbox.",
+      tags:["Node.js","Express","React","MongoDB","FastAPI","LangGraph","LLMs","RAG"], live:"#", github:"#", featured:false },
+    { num:"05", icon:"🔎", name:"JobAgent: Agentic AI Job Search Platform",
+      desc:"10 AI agents that find, de-duplicate, verify and rank real job openings against a resume, using 15 legal job-source adapters, local LLMs via Ollama with a rule-based fallback, AI cover letters and dry-run application packets.",
+      tags:["Node.js","Express","MongoDB","React","Material UI","Ollama","AI Agents"], live:"#", github:"#", featured:false },
   ],
 
   certifications:[
@@ -124,7 +133,7 @@ const DATA = {
   },
 
   navItems:["about","skills","experience","projects","certifications","education","contact"],
-  ticker:["React.js","Three.js","WebGL","GSAP","Node.js","Docker","Kubernetes","D3.js","Leaflet.js","Tailwind CSS","MongoDB","OpenShift","CI/CD","Microservices","REST APIs","IBM Certified","Cognizant","IIT Kanpur","Smart City","DCIM"],
+  ticker:["ASP.NET Core","C#","React.js","Next.js","TypeScript","Node.js","Three.js","Digital Twins","SQL Server","MongoDB","Docker","AWS","CI/CD","LLMs","RAG","AI Agents","REST APIs","IBM Certified","Smart City","DCIM"],
 };
 
 // ══════════════════════════════════════════════════════════
@@ -143,6 +152,26 @@ html{scroll-behavior:smooth}
   --accent:#0ea5e9; --cyan:#06b6d4; --neon:#22d3ee; --green:#34d399;
   --sh:0 4px 32px rgba(14,165,233,.12); --sh2:0 8px 56px rgba(14,165,233,.2);
 }
+/* ── LIGHT THEME ── */
+html[data-theme="light"]{
+  --bg:#f4f8fc; --bg2:#e8f1f8; --bg3:#ffffff;
+  --border:rgba(2,132,199,.16); --border2:rgba(2,132,199,.34);
+  --ink:#0b1b2b; --ink2:#1f3a52; --muted:rgba(11,27,43,.62);
+  --accent:#0284c7; --cyan:#0e7490; --neon:#0891b2; --green:#059669;
+  --sh:0 4px 24px rgba(2,132,199,.10); --sh2:0 8px 40px rgba(2,132,199,.16);
+}
+html[data-theme="light"] #cur{mix-blend-mode:normal}
+html[data-theme="light"] #cv3{opacity:.5}
+html[data-theme="light"] .sb-name-grad{filter:none}
+body{transition:background-color .35s ease,color .35s ease}
+
+/* ── THEME TOGGLE ── */
+.theme-toggle{position:fixed;top:6px;right:16px;z-index:60;display:inline-flex;align-items:center;gap:.45rem;height:32px;padding:0 .85rem;border-radius:100px;background:var(--bg3);border:1px solid var(--border2);color:var(--ink);font-family:'Outfit',sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:none;box-shadow:var(--sh);transition:background .3s,border-color .3s,transform .2s}
+.theme-toggle:hover{border-color:var(--accent);transform:translateY(-1px)}
+.theme-toggle .tt-icon{font-size:.95rem;line-height:1}
+@media (hover:none){.theme-toggle{cursor:pointer}}
+@media (max-width:600px){.theme-toggle{top:6px;right:10px;padding:0 .65rem}.theme-toggle .tt-label{display:none}}
+
 body{background:var(--bg);color:var(--ink);font-family:'Outfit',sans-serif;overflow-x:hidden;cursor:none!important;font-size:16px}
 ::-webkit-scrollbar{width:3px}
 ::-webkit-scrollbar-track{background:var(--bg)}
@@ -513,6 +542,17 @@ export default function Portfolio() {
   const cx = useRef(0), cy = useRef(0);
   const tx = useRef(0), ty = useRef(0);
   const [activeSection, setActiveSection] = useState("about");
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem("rr-theme");
+      if (saved === "light" || saved === "dark") return saved;
+    } catch { /* storage unavailable */ }
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  });
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    try { localStorage.setItem("rr-theme", theme); } catch { /* storage unavailable */ }
+  }, [theme]);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -708,6 +748,32 @@ export default function Portfolio() {
     return () => { window.removeEventListener("mousemove", onMove); cancelAnimationFrame(raf); };
   }, []);
 
+  // Section reveal + active nav link. Independent of GSAP/Three.js so the
+  // content always shows, even if the animation CDN is slow or blocked.
+  useEffect(() => {
+    const secs = document.querySelectorAll(".sec");
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let io = null;
+    if (reduce || !("IntersectionObserver" in window)) {
+      secs.forEach(s => s.classList.add("visible"));
+    } else {
+      io = new IntersectionObserver(
+        entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } }),
+        { threshold: 0.08 }
+      );
+      secs.forEach(s => io.observe(s));
+    }
+    const onScr = () => {
+      let cur = "about";
+      document.querySelectorAll("[data-sec]").forEach(s => {
+        if (window.scrollY >= s.offsetTop - 170) cur = s.dataset.sec;
+      });
+      setActiveSection(cur);
+    };
+    window.addEventListener("scroll", onScr, { passive: true });
+    return () => { if (io) io.disconnect(); window.removeEventListener("scroll", onScr); };
+  }, []);
+
   useEffect(() => {
     if (!ready) return;
     const tid = setTimeout(() => {
@@ -721,21 +787,6 @@ export default function Portfolio() {
       gsap.from(".sb-tagline", { opacity:0, y:18,  duration:.8,  delay:.65, ease:"power3.out" });
       gsap.from(".sb-nav a",   { opacity:0, x:-20, duration:.65, stagger:.09, delay:.8,  ease:"power3.out" });
       gsap.from(".sb-soc",     { opacity:0, y:12,  duration:.5,  stagger:.07, delay:1.15, ease:"power3.out" });
-
-      const io = new IntersectionObserver(
-        entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); }),
-        { threshold: 0.08 }
-      );
-      document.querySelectorAll(".sec").forEach(s => io.observe(s));
-
-      const onScr = () => {
-        let cur = "about";
-        document.querySelectorAll("[data-sec]").forEach(s => {
-          if (window.scrollY >= s.offsetTop - 170) cur = s.dataset.sec;
-        });
-        setActiveSection(cur);
-      };
-      window.addEventListener("scroll", onScr);
 
       document.querySelectorAll(".cta-main,.cta-ghost").forEach(btn => {
         btn.addEventListener("mousemove", e => {
@@ -753,7 +804,6 @@ export default function Portfolio() {
         el.addEventListener("mouseleave", () => gsap.to(el, { rotateY:0, rotateX:0, duration:0.6, ease:"power3.out" }));
       });
 
-      return () => window.removeEventListener("scroll", onScr);
     }, 260);
     return () => clearTimeout(tid);
   }, [ready]);
@@ -767,6 +817,18 @@ export default function Portfolio() {
       <canvas ref={canvasRef} id="cv3" />
       <div ref={curRef}  id="cur" />
       <div ref={ringRef} id="cur-ring" />
+
+      <button
+        type="button"
+        className="theme-toggle"
+        onClick={() => setTheme(t => (t === "dark" ? "light" : "dark"))}
+        onMouseEnter={hi} onMouseLeave={ho}
+        aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+        title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+      >
+        <span className="tt-icon">{theme === "dark" ? "☀" : "☾"}</span>
+        <span className="tt-label">{theme === "dark" ? "Light" : "Dark"}</span>
+      </button>
 
       <div className="ticker-wrap">
         <div className="ticker-track">
@@ -819,7 +881,7 @@ export default function Portfolio() {
             <p className="about-text">{DATA.summary}</p>
             <div className="about-btns">
               <a href={`mailto:${DATA.email}`} className="cta-main" onMouseEnter={hi} onMouseLeave={ho}>Get In Touch →</a>
-              <a href="#experience" className="cta-ghost" onMouseEnter={hi} onMouseLeave={ho}>View Work ↓</a>
+              <a href={DATA.workSamplesHref} target="_blank" rel="noreferrer" className="cta-ghost" onMouseEnter={hi} onMouseLeave={ho}>View Work ↗</a>
             </div>
             <div className="stats-row">
               {DATA.stats.map((s, i) => (
@@ -875,7 +937,7 @@ export default function Portfolio() {
                         {p.name && <div className="exp-proj-name">{p.name}</div>}
                         <ul className="exp-bullets">
                           {p.bullets.map((b, k) => (
-                            <li key={k} dangerouslySetInnerHTML={{ __html: b }} />
+                            <li key={k}><span dangerouslySetInnerHTML={{ __html: b }} /></li>
                           ))}
                         </ul>
                       </div>
@@ -902,14 +964,14 @@ export default function Portfolio() {
                     </div>
                   </div>
                   <div className="proj-links">
-                    <a className={`proj-link${p.live !== "#" ? " live-link" : ""}`}
-                       href={p.live} title="Live Demo"
-                       target={p.live !== "#" ? "_blank" : undefined}
-                       rel="noreferrer" onMouseEnter={hi} onMouseLeave={ho}>↗</a>
-                    <a className="proj-link"
-                       href={p.github} title="GitHub"
-                       target={p.github !== "#" ? "_blank" : undefined}
-                       rel="noreferrer" onMouseEnter={hi} onMouseLeave={ho}>⌥</a>
+                    {p.live && p.live !== "#" && (
+                      <a className="proj-link live-link" href={p.live} title="Live Demo" aria-label={`${p.name} live demo`}
+                         target="_blank" rel="noreferrer" onMouseEnter={hi} onMouseLeave={ho}>↗</a>
+                    )}
+                    {p.github && p.github !== "#" && (
+                      <a className="proj-link" href={p.github} title="GitHub" aria-label={`${p.name} on GitHub`}
+                         target="_blank" rel="noreferrer" onMouseEnter={hi} onMouseLeave={ho}>⌥</a>
+                    )}
                   </div>
                 </div>
               ))}
@@ -965,8 +1027,8 @@ export default function Portfolio() {
               <div>
                 <div className="contact-head">Let's Build<br /><span>Something</span><br />Amazing.</div>
                 <p className="contact-sub">
-                  Frontend Developer based in Greater Noida, India. Open to challenging roles
-                  in product engineering, smart city systems, or enterprise SaaS platforms.
+                  Senior Software Engineer based in Greater Noida, India. Open to Full Stack,
+                  MERN, .NET and AI Engineer roles.
                 </p>
               </div>
               <div className="contact-links">
@@ -975,6 +1037,7 @@ export default function Portfolio() {
                   { icon:"📱", label:"Phone",    val:DATA.phone,    href:`tel:${DATA.phone}` },
                   { icon:"💼", label:"LinkedIn", val:DATA.linkedin, href:DATA.linkedinHref },
                   { icon:"🐙", label:"GitHub",   val:DATA.github,   href:DATA.githubHref },
+                  { icon:"🗂", label:"Work Samples", val:DATA.workSamples, href:DATA.workSamplesHref },
                 ].map((c, i) => (
                   <a className="clink" href={c.href} key={i}
                      target={c.href.startsWith("http") ? "_blank" : undefined}
@@ -994,7 +1057,7 @@ export default function Portfolio() {
       </div>
 
       <footer>
-        <div className="ft-name">ROHIT RATHAUR · FRONTEND DEVELOPER</div>
+        <div className="ft-name">ROHIT RATHAUR · SENIOR SOFTWARE ENGINEER</div>
         <div className="ft-copy">© 2026 · GREATER NOIDA, INDIA · IBM CERTIFIED</div>
       </footer>
     </>

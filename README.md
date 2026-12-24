@@ -1,8 +1,8 @@
-Frontend Developer with 2+ years of experience specializing in React.js and modern JavaScript frameworks.
+Senior Software Engineer and Full Stack Developer (.NET + MERN) with 3+ years of experience.
 IBM Certified Full Stack Developer with hands-on experience in building:
 
-Smart City Platforms
-Real-time Monitoring Dashboards
-Geospatial & Data Visualization UIs
+3D Digital Twins (React + Three.js)
+Smart City Monitoring Platforms
+AI-powered products (LLMs, RAG, AI Agents)
 
-I focus on performance optimization, scalable architecture, and Agile delivery, serving applications used by 5,000+ daily users.
+Stack: React, Next.js, TypeScript, ASP.NET Core, C#, Node.js, Express, SQL Server, MySQL, MongoDB, Docker, AWS.

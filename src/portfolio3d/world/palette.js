@@ -1,0 +1,61 @@
+// Colours of the 3D site. The model itself stays quiet (white clay on a pale base);
+// strong colour is kept for things that are "live": lines, lights, vehicles, water.
+export const C = {
+  slab: "#dde6ed",
+  slabSide: "#b9c8d0",
+  bed: "#9fb6c4",
+  pad: "#eef3f5",
+  padEdge: "#d5dfe3",
+  road: "#aebfc9",
+  paint: "#ffffff",
+  clay: "#fbfcfc",
+  clay2: "#e9eff1",
+  clay3: "#d2dde2",
+  steel: "#9db0bc",
+  dark: "#2c435b",
+  ink: "#14304a",
+  tree: "#9cc4ad",
+  trunk: "#b7a68d",
+  sand: "#ecd9ae",
+
+  red: "#e2452e",
+  orange: "#f1861a",
+  yellow: "#f7bd17",
+  green: "#25a162",
+  blue: "#2375e1",
+  purple: "#7a50dc",
+  pink: "#e4538f",
+  teal: "#12a3ac",
+};
+
+// Light, page and material settings for the two times of day.
+export const TIMES = {
+  day: {
+    sky: "#fafdff",
+    ground: "#c6d9e7",
+    hemi: 2.02,
+    sun: "#fff6ea",
+    sunPower: 1.62,
+    shadow: 0.74,
+    ink: "#14304a",
+    inkOpacity: 0.42,
+    letters: "#14304a",
+    ao: "#22405c",
+    aoOpacity: 0.55,
+    night: 0,
+  },
+  night: {
+    sky: "#a6afe6",
+    ground: "#3d4380",
+    hemi: 0.98,
+    sun: "#c9d0ff",
+    sunPower: 0.8,
+    shadow: 0.75,
+    ink: "#0b1030",
+    inkOpacity: 0.55,
+    letters: "#f4f1ff",
+    ao: "#070a24",
+    aoOpacity: 0.7,
+    night: 1,
+  },
+};

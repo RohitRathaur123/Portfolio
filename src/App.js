@@ -1,5 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import RohitPortfolio from "./component/RohitPortfolio";
+import Portfolio3D from "./portfolio3d/Portfolio3D";
+// Old portfolio: to bring it back, import it here and use it in the route below.
+// import RohitPortfolio from "./component/RohitPortfolio";
 function App() {
   return (
       <Router>
@@ -10,7 +12,7 @@ function App() {
             element={
               <>
                 <Routes>
-                  <Route path="/" element={<RohitPortfolio />} />
+                  <Route path="/" element={<Portfolio3D />} />
                 </Routes>
               </>
             }
