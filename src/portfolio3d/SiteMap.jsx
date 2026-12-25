@@ -1,4 +1,4 @@
-import { CAMPUS, NAME, PLACES, RIVER_POINTS, SITE } from "./world/plan";
+import { NAME, PLACES, RIVER_POINTS, SITE } from "./world/plan";
 
 const river = RIVER_POINTS.map(([x, z], i) => {
   if (i === 0) return `M${x} ${z}`;
@@ -12,11 +12,9 @@ export default function SiteMap({ places, current, onGo }) {
   const here = places.find((p) => p.id === current);
   return (
     <nav className="p3d-map" aria-label="Site map">
-      <svg viewBox={`${x0 - 2} ${CAMPUS.z0 - 2} ${x1 - x0 + 4} ${z1 - CAMPUS.z0 + 4}`} role="group" aria-label="Places on the site">
+      <svg viewBox={`${x0 - 2} ${z0 - 2} ${x1 - x0 + 4} ${z1 - z0 + 4}`} role="group" aria-label="Places on the site">
         <rect className="p3d-map-base" x={x0} y={z0} width={x1 - x0} height={z1 - z0} rx="5" />
-        <rect className="p3d-map-base" x={CAMPUS.x0} y={CAMPUS.z0} width={CAMPUS.x1 - CAMPUS.x0} height={CAMPUS.z1 - CAMPUS.z0} rx="4" />
         <g className="p3d-map-road">
-          <path d={`M${CAMPUS.road} ${CAMPUS.z1 - 2}V${z0}`} />
           {roadsZ.map((z) => <path key={z} d={`M${x0} ${z}H${x1}`} />)}
           {roadsX.map((x) => <path key={x} d={`M${x} ${z0}V${z1}`} />)}
         </g>

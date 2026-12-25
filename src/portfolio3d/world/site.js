@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { Kit, seeded } from "./kit";
 import { C } from "./palette";
-import { CAMPUS, RIVER_POINTS, SITE } from "./plan";
+import { RIVER_POINTS, SITE } from "./plan";
 import { glazePanes } from "./live";
 import { buildSquare } from "./square";
 
@@ -61,14 +61,6 @@ const corner = (cx, cz, r, from) =>
     const a = from + (i / 8) * (Math.PI / 2);
     return [cx + Math.cos(a) * r, cz + Math.sin(a) * r];
   });
-
-// Rectangle with round corners.
-export const rounded = (x0, z0, x1, z1, r) => [
-  ...corner(x1 - r, z0 + r, r, -Math.PI / 2),
-  ...corner(x1 - r, z1 - r, r, 0),
-  ...corner(x0 + r, z1 - r, r, Math.PI / 2),
-  ...corner(x0 + r, z0 + r, r, Math.PI),
-];
 
 function buildSlab(ctx) {
   const { x0, x1, z0, z1 } = SITE;
@@ -136,26 +128,6 @@ function buildSlab(ctx) {
       }
     })
   );
-  ctx.add(kit);
-}
-
-// ── the slab of the B.Tech campus and the bridge to it ───────
-function buildCampusSlab(ctx) {
-  const { x0, x1, z0, z1, road } = CAMPUS;
-  const w = SITE.roadW;
-  const kit = new Kit(ctx.shared);
-  kit.extrude(rounded(x0, z0, x1, z1, 4), -3.4, 3.4, C.slabSide, { top: C.slab, shade: 0.78, foot: false });
-
-  // bridge
-  const from = SITE.z0 + 0.02;
-  const to = z1 - 0.02;
-  const mid = (from + to) / 2;
-  const len = from - to;
-  kit.box(road, -0.75, mid, w + 1.6, 0.74, len + 1.4, C.pad, { foot: false });
-  [-1, 1].forEach((s) => {
-    kit.box(road + s * (w / 2 + 0.65), 0, mid, 0.28, 0.7, len + 1.4, C.clay, { foot: false });
-    kit.box(road + s * 1.6, -3.2, mid, 0.9, 2.5, 1, C.clay2, { foot: false });
-  });
   ctx.add(kit);
 }
 
@@ -254,12 +226,11 @@ function plantTrees(ctx) {
   row(za + 9, -12, 5.4, (z, s) => kit.tree(xa + off, z, s));
   // West bank of the river, facing the data centre
   row(-24, 12, 4.6, (z, s) => kit.tree(riverXAt(z) - RIVER_HALF - 1.9, z, s * 0.9));
-  row(-62, -35, 4.4, (z, s) => kit.tree(riverXAt(z) - RIVER_HALF - 2, z, s * 0.9));
+  row(-46, -35, 4.4, (z, s) => kit.tree(riverXAt(z) - RIVER_HALF - 2, z, s * 0.9)); // in front of the university
 }
 
 export function buildSite(ctx) {
   buildSlab(ctx);
-  buildCampusSlab(ctx);
   buildRiver(ctx);
   buildSquare(ctx);
   plantTrees(ctx);
@@ -305,11 +276,12 @@ export function finishShared(ctx) {
   trees.frustumCulled = false;
   scene.add(trees);
 
-  scene.add(contactShade(ctx, SITE), contactShade(ctx, CAMPUS));
+  scene.add(contactShade(ctx));
 }
 
-// Soft contact shading on the ground of one slab, drawn once into a texture.
-function contactShade(ctx, { x0, x1, z0, z1 }) {
+// Soft contact shading on the ground, drawn once into a texture.
+function contactShade(ctx) {
+  const { x0, x1, z0, z1 } = SITE;
   const k = 10;
   const cv = document.createElement("canvas");
   cv.width = (x1 - x0) * k;
@@ -366,7 +338,7 @@ function contactShade(ctx, { x0, x1, z0, z1 }) {
   const mesh = new THREE.Mesh(geo, mat);
   mesh.position.set((x0 + x1) / 2, 0.075, (z0 + z1) / 2);
   mesh.renderOrder = 2;
-  ctx.shades.push(mat);
+  ctx.shade = mat;
   ctx.textures.push(tex);
   return mesh;
 }

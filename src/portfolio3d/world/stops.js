@@ -15,21 +15,20 @@ const FIXED = {
   // "intro" is worked out from the free space, see introStop()
   about: { at: [5, 8, 3], yaw: 24, pitch: 19, w: 70, h: 40 },
 
-  dcim: { at: [-73, 4.6, -6], yaw: 24, pitch: 35, w: 40, h: 33 },
+  dcim: { at: [-73, 4.6, -5], yaw: 24, pitch: 42, w: 40, h: 34 },
   city: { at: [-62, 2, 41.5], yaw: 24, pitch: 29, w: 39, h: 27 },
   waste: { at: [-6, 1, 38], yaw: 20, pitch: 34, w: 46, h: 30 },
   devforge: { at: [70, 1.5, 39.5], yaw: -16, pitch: 40, w: 42, h: 36 },
   jobagent: { at: [67.5, 1.5, -4], yaw: 14, pitch: 38, w: 46, h: 34 },
 
-  certificates: { at: [-74, 3, -45.5], yaw: 21, pitch: 24, w: 34, h: 21 },
-  education: { at: [-56, 5.4, -98.2], yaw: 14, pitch: 24, w: 41, h: 37.5 },
+  education: { at: [-72, 5.4, -50.5], yaw: 14, pitch: 23, w: 40, h: 32 },
+  certificates: { at: [-72.9, 8, -53], yaw: 7, pitch: 17, w: 37, h: 28 }, // closer to the frames on the walls
   contact: { at: [24, 4, -16], yaw: -24, pitch: 27, w: 122, h: 72 },
 
   // the view that opens with "3D View"
-  overview: { at: [0, 0, -2], yaw: -26, pitch: 37, w: 200, h: 112 },
-  "overview:tall": { at: [0, 0, -28], yaw: -8, pitch: 50, w: 206, h: 160 }, // portrait screens: all signs fit
-  "view:education": { at: [-57, 8.7, -99.4], yaw: 34, pitch: 28, w: 49, h: 37 }, // the whole campus with its sign
-  "view:certificates": { at: [-74, 2.5, -47], yaw: 19, pitch: 37, w: 38, h: 25 }, // high enough to look over the lifted roof of the data centre
+  overview: { at: [0, 0, 3], yaw: -20, pitch: 38, w: 204, h: 124 },
+  "overview:tall": { at: [1, 0, 6], yaw: 8, pitch: 50, w: 204, h: 160 }, // portrait screens: the whole site with all signs
+  "view:education": { at: [-71.5, 8.6, -50.5], yaw: 21, pitch: 36, w: 42, h: 37 }, // high enough to look over the lifted roof of the data centre
   // wider views for places that have several stops on the page
   "view:skill-0": { at: [2, 9, -50], yaw: -23, pitch: 22, w: 80, h: 34 },
   "view:role-0": { at: [28, 13, -13], yaw: -20, pitch: 22, w: 40, h: 36 },
@@ -49,8 +48,8 @@ export function buildStops(data) {
   });
   const n = data.skills.length;
   data.skills.forEach((s, i) => {
-    // Seen from the left: the tower stands in front of the last stacks, the campus behind the first ones.
-    const yaw = n > 1 ? -8 - (i / (n - 1)) * 30 : 0;
+    // The tower stands in front of the last stacks, so the camera turns towards them from the left.
+    const yaw = n > 1 ? 3 - (i / (n - 1)) * 41 : 0;
     stops[`skill-${i}`] = { at: [stackX(i, n), Math.max(7, s.items.length * 1.13 + 0.6), -49], yaw, pitch: 15, w: 25, h: 21 };
   });
   const order = [

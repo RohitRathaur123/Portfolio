@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { createMaterials } from "./materials";
 import { TIMES } from "./palette";
 import { buildSite, finishShared } from "./site";
-import { CAMPUS, PLACES, SITE } from "./plan";
+import { PLACES, SITE } from "./plan";
 import { buildStops, introStop, poseOf, FOV } from "./stops";
 import { lightLeds } from "./live";
 import { DISTRICTS } from "./districts";
@@ -42,7 +42,7 @@ export function createWorld({ canvas, data, time = "day", calm = false, pads, on
   sun.position.set(-92, 118, 58);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(coarse ? 2048 : 4096);
-  Object.assign(sun.shadow.camera, { left: -128, right: 104, top: 74, bottom: -74, near: 20, far: 330 });
+  Object.assign(sun.shadow.camera, { left: -104, right: 104, top: 74, bottom: -74, near: 20, far: 330 });
   sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.06;
   sun.shadow.radius = 2.2;
@@ -55,7 +55,6 @@ export function createWorld({ canvas, data, time = "day", calm = false, pads, on
     scene, mats, data, calm,
     shared: { feet: [], panes: [], trees: [], leds: [] },
     textures: [],
-    shades: [], // contact shading of each slab
     heights: {}, // camera heights that depend on the data (floors of the tower)
     onUpdate: (fn) => updaters.push(fn),
     add(kit, o = {}) {
@@ -93,10 +92,8 @@ export function createWorld({ canvas, data, time = "day", calm = false, pads, on
     sun.intensity = look.sunPower;
     mats.ink.opacity = look.inkOpacity;
     mats.room.emissiveIntensity = look.night * 0.55;
-    ctx.shades.forEach((m) => {
-      color(m.color, "ao");
-      m.opacity = look.aoOpacity;
-    });
+    color(ctx.shade.color, "ao");
+    ctx.shade.opacity = look.aoOpacity;
     mats.uniforms.uNight.value = look.night;
   };
   applyLook(timeFrom, TIMES[time], 1);
@@ -284,7 +281,7 @@ export function createWorld({ canvas, data, time = "day", calm = false, pads, on
     free.pitch = clamp(free.pitch, 7 * RAD, 88 * RAD);
     free.dist = clamp(free.dist, 26, overview.dist * 1.4);
     free.x = clamp(free.x, SITE.x0, SITE.x1);
-    free.z = clamp(free.z, CAMPUS.z0, SITE.z1);
+    free.z = clamp(free.z, SITE.z0, SITE.z1);
   };
   const grab = () => {
     if (flight) {

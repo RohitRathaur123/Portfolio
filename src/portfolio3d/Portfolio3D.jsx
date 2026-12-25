@@ -37,20 +37,20 @@ const PLACES = [
   ...DATA.projects.map((p) => ({ id: p.stop, section: `project-${p.stop}`, sign: p.sign, title: p.name, color: p.color, text: p.model, more: "Read about this project" })),
   { id: "role-0", section: "experience", sign: "Experience", title: "Experience", color: "yellow", text: `One floor for every month of work since ${monthName(career.first)}, ${career.total} so far.`, more: "Read about my experience" },
   { id: "skill-0", section: "skills", sign: "Skills", title: "Skills", color: "blue", text: "One container per skill, one stack per area.", more: "See all skills" },
-  { id: "education", section: "education", sign: DATA.education.sign, title: `${DATA.education.degree}, ${DATA.education.field}`, color: DATA.education.color, text: `${DATA.education.model} CGPA ${DATA.education.cgpa} out of 10.`, more: "Read about my education" },
-  { id: "certificates", section: "certifications", nav: "education", sign: "Certificates", title: "Certificates", color: "pink", text: `${DATA.certifications.length} certificates, one stone for each in the courtyard.`, more: "See the certificates" },
+  { id: "education", section: "education", sign: DATA.education.sign, title: DATA.education.sign, color: DATA.education.color, text: `${DATA.education.degree}, ${DATA.education.field}, CGPA ${DATA.education.cgpa} out of 10. The frames on the walls are my ${DATA.certifications.length} certificates.`, more: "Read about my education" },
   { id: "contact", section: "contact", sign: "Contact", title: "Contact", color: "red", text: "Work samples, email, phone, LinkedIn and GitHub in one place.", more: "Get in touch" },
 ];
 
 const placeOf = (stop) => {
   if (stop.startsWith("role-")) return "role-0";
   if (stop.startsWith("skill-")) return "skill-0";
+  if (stop === "certificates") return "education"; // they hang on the same building
   return PLACES.some((p) => p.id === stop) ? stop : null;
 };
 const sectionOf = (stop) => {
   const place = PLACES.find((p) => p.id === placeOf(stop));
   if (!place) return null;
-  return place.section.startsWith("project-") ? "projects" : place.nav || place.section;
+  return place.section.startsWith("project-") ? "projects" : place.section;
 };
 
 // Keeps names like "SQL Server" on one line.
@@ -526,30 +526,29 @@ export default function Portfolio3D() {
           ))}
         </section>
 
-        <section id="education" className="p3d-part" data-stop="education" tabIndex={-1} style={{ "--sign": `var(--c-${DATA.education.color})`, "--on-sign": `var(--on-${DATA.education.color})` }}>
+        <section id="education" className="p3d-part is-top" tabIndex={-1} style={{ "--sign": `var(--c-${DATA.education.color})`, "--on-sign": `var(--on-${DATA.education.color})` }}>
           <div className="p3d-text">
-            <h2>Education</h2>
-            <h3 className="is-small">{DATA.education.degree}, {DATA.education.field}</h3>
-            <p className="p3d-where"><b>{DATA.education.college}</b>, {DATA.education.location}</p>
-            <p className="p3d-where"><b>CGPA {DATA.education.cgpa}</b> out of 10</p>
-            <p className="p3d-when">{DATA.education.year}</p>
-            <p className="p3d-model"><b>{DATA.education.sign}</b>{DATA.education.model}</p>
-          </div>
-        </section>
-
-        <section id="certifications" className="p3d-part is-top" data-stop="certificates" tabIndex={-1}>
-          <div className="p3d-text">
-            <h2>Certifications</h2>
-            <ul className="p3d-certs">
-              {DATA.certifications.map((c) => (
-                <li key={c.name}>
-                  <h3 className="is-small">{c.name}</h3>
-                  <p className="p3d-when">{c.issuer}, {c.date.toLowerCase() === "completed" ? "completed" : c.date}</p>
-                  <p>{c.desc}</p>
-                  {c.link && <p><External className="p3d-link" href={c.link}>Verify certificate</External></p>}
-                </li>
-              ))}
-            </ul>
+            <div className="p3d-group" data-stop="education">
+              <h2>Education</h2>
+              <h3 className="is-small">{DATA.education.degree}, {DATA.education.field}</h3>
+              <p className="p3d-where"><b>{DATA.education.college}</b>, {DATA.education.location}</p>
+              <p className="p3d-where"><b>CGPA {DATA.education.cgpa}</b> out of 10</p>
+              <p className="p3d-when">{DATA.education.year}</p>
+              <p className="p3d-model"><b>{DATA.education.sign}</b>{DATA.education.model}</p>
+            </div>
+            <div className="p3d-group" id="certifications" data-stop="certificates" tabIndex={-1}>
+              <h3>Certificates</h3>
+              <ul className="p3d-certs">
+                {DATA.certifications.map((c) => (
+                  <li key={c.name}>
+                    <h4>{c.name}</h4>
+                    <p className="p3d-when">{c.issuer}, {c.date.toLowerCase() === "completed" ? "completed" : c.date}</p>
+                    <p>{c.desc}</p>
+                    {c.link && <p><External className="p3d-link" href={c.link}>Verify certificate</External></p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 

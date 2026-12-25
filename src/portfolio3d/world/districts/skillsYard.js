@@ -99,9 +99,9 @@ export function skillsYard(ctx) {
 
   let x = stackX(3, n);
   let drop = TOP - 3;
-  ctx.onUpdate((t, dt, here, mode, seen) => {
+  ctx.onUpdate((t, dt, here) => {
     const at = here.startsWith("skill-") ? Number(here.slice(6)) : -1;
-    const auto = seen === "education" ? n - 1 : Math.floor(t / 7) % n; // parked away from the campus while that is shown
+    const auto = Math.floor(t / 7) % n;
     const i = at >= 0 ? at : auto;
     const e = ctx.calm ? 1 : 1 - Math.exp(-dt * 2.6);
     x += (stackX(i, n) - x) * e;

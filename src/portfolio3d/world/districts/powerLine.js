@@ -1,21 +1,18 @@
 import { Kit } from "../kit";
 import { C } from "../palette";
 
-// Transmission line: pylons along the north edge that feed the data centre.
-// [x, z, height]: lower in front of the B.Tech campus, so the view stays free.
-const LINE = [
-  [90, -63.8, 13.4], [61, -63.8, 13.4], [33, -63.8, 13.4], [5, -63.8, 13.4], [-23, -63.8, 9], [-67, -64.2, 9],
-  [-90, -64, 13.4], [-90, -42, 13.4], [-90, -22.6, 7.4],
-];
+// Transmission line: pylons along the north edge, down to a small substation behind the skills yard.
+const LINE = [[90, -63.8], [61, -63.8], [33, -63.8], [5, -63.8], [-20, -63.8], [-33.6, -63.6]];
 
 export function powerLine(ctx) {
   const k = new Kit(ctx.shared);
   const arms = [];
-  LINE.forEach(([x, z, tall], i) => {
+  LINE.forEach(([x, z], i) => {
     const a = LINE[Math.max(0, i - 1)];
     const b = LINE[Math.min(LINE.length - 1, i + 1)];
     const rot = Math.atan2(-(b[1] - a[1]), b[0] - a[0]); // arms stand across the line
     const last = i === LINE.length - 1;
+    const tall = last ? 7.4 : 13.4;
     k.at(x, z, rot);
     const base = 1.05;
     [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([u, v], j, c) => {
@@ -54,5 +51,13 @@ export function powerLine(ctx) {
       k.wire(pts);
     });
   }
+  // transformers
+  [-60.4, -57.6].forEach((z) => {
+    k.box(-33.6, 0, z, 2.6, 1.9, 1.7, C.clay2);
+    [-0.7, 0, 0.7].forEach((o) => {
+      k.cyl(-33.6 + o, 1.9, z, 0.16, 0.85, C.clay3, { seg: 8 });
+      k.cyl(-33.6 + o, 2.75, z, 0.1, 0.16, C.red, { live: true, seg: 8, edges: false });
+    });
+  });
   ctx.add(k);
 }

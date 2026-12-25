@@ -1,3 +1,24 @@
+# RESTORE POINT — ek platform karne se pehle
+
+**Date:** 2026-12-25
+**Kis liye:** B.Tech wali building jab alag platform par thi aur certificates alag building mein the, us version ke liye.
+
+| File | Kya hai |
+|---|---|
+| `RESTORE-POINT_2026-12-25_before-one-platform.zip` | `src/portfolio3d`, `src/App.js`, `public/index.html` aur `build` (52 files) |
+| `campus.before-one-platform.js` | purani certificates wali building ki file, ab use nahi hoti (zip mein bhi hai) |
+
+### Wapas lane ka tareeka
+
+```bat
+cd D:\Rohit\Portfolio\Portfolio_React_Rohit
+tar -xf _restore-point\RESTORE-POINT_2026-12-25_before-one-platform.zip
+```
+
+`src/portfolio3d/world/districts/university.js` nayi file hai, wapas jaane par use delete kar sakte ho; purana code use nahi karta.
+
+---
+
 # RESTORE POINT — simple university se pehle
 
 **Date:** 2026-12-24

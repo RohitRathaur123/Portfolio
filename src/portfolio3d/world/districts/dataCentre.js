@@ -73,8 +73,8 @@ export function dataCentre(ctx) {
   });
   k.stripe([[-13, 7.9], [-13, 6.6], [-6.5, 6.6], [-6.5, 5.5]], 0.3, 0.04, C.red, { live: true });
   k.stripe([[-9.4, 7.9], [-9.4, 6.6]], 0.3, 0.04, C.red, { live: true });
-  // feed from the transmission line, around the hall to the transformers
-  k.stripe([[-16.1, -14.6], [-16.6, -13], [-16.6, 9.2], [-14.2, 9.2]], 0.3, 0.04, C.red, { live: true });
+  // feed from the road, around the hall to the transformers
+  k.stripe([[-16.6, -15.9], [-16.6, 9.2], [-14.2, 9.2]], 0.3, 0.04, C.red, { live: true });
   [[2.4, 9.4], [7.6, 9.4]].forEach(([x, z]) => {
     k.box(x, 0, z, 4.4, 2.2, 1.9, C.clay);
     k.box(x + 1.5, 2.2, z, 0.5, 0.8, 0.5, C.steel);

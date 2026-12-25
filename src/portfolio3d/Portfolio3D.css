@@ -140,7 +140,7 @@ html.p3d-lock, html.p3d-lock body { overflow: hidden; }
   content: ""; position: absolute; inset: 0 -180px 0 0; transition: opacity 0.6s;
   background: linear-gradient(90deg, var(--page) calc(100% - 270px), var(--page-0));
 }
-.p3d[data-stop-now="education"] .p3d-veil.is-left::after { opacity: 0; }
+.p3d:is([data-stop-now="education"], [data-stop-now="certificates"]) .p3d-veil.is-left::after { opacity: 0; }
 .p3d-veil.is-bottom { inset: auto 0 0; height: calc(var(--intro, 170px) + 58px); background: linear-gradient(var(--page-0), var(--page) 62px); }
 .p3d[data-stop-now="intro"] .p3d-veil.is-left { opacity: 0; }
 .p3d[data-stop-now="intro"] .p3d-veil.is-bottom { opacity: 1; }
@@ -159,11 +159,13 @@ html.p3d-lock, html.p3d-lock body { overflow: hidden; }
 .p3d-part.is-row:last-of-type { padding-bottom: 14vh; }
 .p3d-part.is-top { align-items: flex-start; padding-top: 24vh; padding-bottom: 24vh; }
 .p3d-text { width: var(--col); }
-.p3d-text > * + * { margin-top: 16px; }
+.p3d-text > * + *, .p3d-group > * + * { margin-top: 16px; }
+.p3d-group { scroll-margin-top: calc(var(--head) + 24px); outline: none; }
+.p3d-text > .p3d-group + .p3d-group { margin-top: 72px; }
 
 .p3d h2 { font: 800 clamp(3rem, 5vw, 4.5rem)/0.95 "Sofia Sans Extra Condensed", sans-serif; letter-spacing: -0.005em; }
-.p3d h3 { font: 800 clamp(2.25rem, 3.5vw, 3.25rem)/0.98 "Sofia Sans Extra Condensed", sans-serif; text-wrap: balance; }
-.p3d h3.is-small { font-size: 1.875rem; line-height: 1.05; }
+.p3d h3, .p3d h4 { font: 800 clamp(2.25rem, 3.5vw, 3.25rem)/0.98 "Sofia Sans Extra Condensed", sans-serif; text-wrap: balance; }
+.p3d h3.is-small, .p3d h4 { font-size: 1.875rem; line-height: 1.05; }
 .p3d h3.has-sign { display: flex; align-items: center; gap: 12px; }
 .p3d h3.has-sign::before { content: ""; width: 30px; height: 14px; background: var(--sign); }
 .p3d-text h2 + h3, .p3d-text .is-plain + h3 { margin-top: 36px; }
@@ -228,7 +230,7 @@ html.p3d-lock, html.p3d-lock body { overflow: hidden; }
 .p3d-cue { flex-basis: 100%; text-align: right; color: var(--soft); }
 
 /* ── site map ── */
-.p3d-map { position: fixed; right: 24px; bottom: 20px; z-index: 5; width: 152px; padding: 8px 8px 7px; background: var(--sheet); border-radius: 3px; transition: opacity 0.4s, visibility 0.4s; }
+.p3d-map { position: fixed; right: 24px; bottom: 20px; z-index: 5; width: 176px; padding: 9px 9px 7px; background: var(--sheet); border-radius: 3px; transition: opacity 0.4s, visibility 0.4s; }
 .p3d-map svg { display: block; width: 100%; height: auto; }
 .p3d-map-base { fill: var(--map); }
 .p3d-map-road path { stroke: var(--map-road); stroke-width: 5.4; }
@@ -286,7 +288,7 @@ html.p3d-lock, html.p3d-lock body { overflow: hidden; }
   .p3d-tool-text { display: none; }
 }
 @media (max-height: 720px) {
-  .p3d-map { width: 124px; }
+  .p3d-map { width: 140px; }
 }
 
 /* ── menu button instead of the row of links ── */
@@ -315,6 +317,7 @@ html.p3d-lock, html.p3d-lock body { overflow: hidden; }
 
   .p3d-main { padding-top: var(--stage); }
   .p3d-main section, .p3d-main article { scroll-margin-top: var(--stage); }
+  .p3d-group { scroll-margin-top: calc(var(--stage) + 28px); }
   .p3d-first { min-height: calc(100vh - var(--stage)); min-height: calc(100svh - var(--stage)); align-items: flex-start; }
   .p3d-intro { flex-direction: column; align-items: flex-start; padding: 10px 20px 24px; max-width: 640px; margin-inline: auto; }
   .p3d-intro .p3d-actions { justify-content: flex-start; }
@@ -342,8 +345,9 @@ html.p3d-lock, html.p3d-lock body { overflow: hidden; }
   .p3d-tool { min-height: 38px; }
   .p3d h2 { font-size: 2.375rem; }
   .p3d h3 { font-size: 1.875rem; }
-  .p3d h3.is-small { font-size: 1.5rem; }
-  .p3d-text > * + * { margin-top: 12px; }
+  .p3d h3.is-small, .p3d h4 { font-size: 1.5rem; }
+  .p3d-text > * + *, .p3d-group > * + * { margin-top: 12px; }
+  .p3d-text > .p3d-group + .p3d-group { margin-top: 48px; }
   .p3d-part { padding: calc(var(--head) + 20px) var(--edge) 24px; }
   .p3d-map { display: none; }
   .p3d-nav[data-open] { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }

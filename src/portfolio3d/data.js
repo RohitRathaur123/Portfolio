@@ -1,8 +1,8 @@
 // ══════════════════════════════════════════════════════════
 //  RESUME DATA: edit this file to change any text on the site.
 //  The 3D model reads it too: containers in the skills yard, floors of the
-//  tower, the certificates in the courtyard and the college name and CGPA
-//  on the university building are built from these lists.
+//  tower and, on the university building, the college name, the CGPA and the
+//  framed certificates are built from these lists.
 // ══════════════════════════════════════════════════════════
 export const DATA = {
   name:     "Rohit Rathaur",
@@ -124,7 +124,7 @@ export const DATA = {
     { cat: "Data Viz & Maps", color: "yellow", items: ["Real-time Dashboards", "Leaflet.js", "D3.js", "Geospatial"] },
   ],
 
-  // `sign` is the short name on the stone in the courtyard.
+  // `sign` is the short name in the frame on the university building.
   certifications: [
     { sign: "IBM", name: "IBM Full Stack Software Developer", issuer: "Coursera", date: "Feb 2026",
       desc: "15 courses: HTML, CSS, JavaScript, Node.js, React, Python, Django, Docker, Kubernetes, OpenShift, CI/CD, Microservices, Serverless, App Security & Generative AI.",
@@ -143,8 +143,8 @@ export const DATA = {
   ],
 
   education: {
-    sign: "B.Tech", color: "teal",
-    model: "My college, on its own campus across the bridge.",
+    sign: "Education", color: "teal",
+    model: "My college, with my certificates on its walls.",
     degree: "Bachelor of Technology", field: "Computer Science & Engineering",
     college: "Accurate Institute of Management and Technology",
     location: "Greater Noida", cgpa: "8.4", year: "2019 to 2023",

@@ -2,10 +2,8 @@
 //  PLAN: the layout of the site in plain numbers. The page (site map, labels)
 //  and the 3D code both read it, so this file must not import three.js.
 //
-//             B.Tech campus (own slab, joined by a bridge)
-//                       |
 //        x: -92 ........ -40 ........ 44 ........ 92
-//   z -66  certificates |   skills yard  |  signal hill
+//   z -66  university  |   skills yard  |  signal hill
 //   z -29  ------------+----------------+------------
 //           data centre|  tower + NAME  |  job agent
 //   z  18  ------------+----------------+------------
@@ -13,10 +11,6 @@
 // ─────────────────────────────────────────────────────────────
 
 export const SITE = { x0: -92, x1: 92, z0: -66, z1: 58, roadsX: [-40, 44], roadsZ: [-29, 18], roadW: 5.4 };
-
-// The B.Tech campus stands on its own slab north of the city. The road at x = -40
-// runs over a bridge to its gate. `hall` is the centre of the university building.
-export const CAMPUS = { x0: -78, x1: -28, z0: -122, z1: -75, road: -40, hall: [-59.5, -108.5] };
 
 // Centre line of the river, from the north edge to the south edge.
 export const RIVER_POINTS = [
@@ -40,7 +34,6 @@ export const PLACES = [
   { id: "jobagent", at: [69, 7, -8], area: [47, -26, 91.5, 13.5], tall: 5 },
   { id: "role-0", at: [27, 26, -13.4], area: [19.4, -20.6, 36.5, -6.2], tall: 24 },
   { id: "skill-0", at: [2, 24, -51], area: [-35, -56, 39, -47], tall: 18 },
-  { id: "certificates", at: [-74, 14, -58], area: [-91, -65, -57, -33], tall: 8 },
-  { id: "education", at: [-59.5, 24, -110], area: [-77, -121, -29, -76], tall: 18 },
+  { id: "education", at: [-72.9, 23.5, -58.6], area: [-91, -65, -55, -33], tall: 14 },
   { id: "contact", at: [68, 35, -48], area: [51, -62, 88, -34], tall: 14 },
 ];
